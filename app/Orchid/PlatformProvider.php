@@ -99,6 +99,12 @@ class PlatformProvider extends OrchidServiceProvider
 
                     return "{$unPublished} / {$published} / {$total}";
                 }),
+            
+            Menu::make('Kommentaarid')
+                ->title('Seaded')
+                ->icon('bs.chat-dots')
+                ->route('platform.settings.comments')
+                ->permission('platform.settings.comments'),
 
             Menu::make(__('Users'))
                 ->icon('bs.people')
@@ -141,9 +147,12 @@ class PlatformProvider extends OrchidServiceProvider
             ItemPermission::group('Ise loodud')
                 ->addPermission('platform.todos', 'ToDo haldamine'),
 
-            ItemPermission::group('Blogi')
-                // TODO Kolm veel tulevikus juurde
+            ItemPermission::group('Blogi')                
                 ->addPermission('platform.posts', 'Postituste haldus'),
+            
+            ItemPermission::group('Seaded')
+                // TODO Kolm veel tulevikus juurde
+                ->addPermission('platform.settings.comments', 'Kommentaarid')
         ];
     }
 }

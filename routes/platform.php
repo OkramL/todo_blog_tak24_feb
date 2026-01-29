@@ -14,6 +14,7 @@ use App\Orchid\Screens\Examples\ExampleTextEditorsScreen;
 use App\Orchid\Screens\PlatformScreen;
 use App\Orchid\Screens\Role\RoleEditScreen;
 use App\Orchid\Screens\Role\RoleListScreen;
+use App\Orchid\Screens\Settings\CommentSettingsScreen;
 use App\Orchid\Screens\Todo\TodoEditScreen;
 use App\Orchid\Screens\Todo\TodoListScreen;
 use App\Orchid\Screens\User\UserEditScreen;
@@ -134,3 +135,6 @@ Route::screen('posts/create', \App\Orchid\Screens\Post\PostEditScreen::class)
 
 Route::screen('posts/{post}/edit', \App\Orchid\Screens\Post\PostEditScreen::class)
     ->name('platform.posts.edit');
+
+Route::screen('settings/comments', CommentSettingsScreen::class)
+    ->name('platform.settings.comments');
