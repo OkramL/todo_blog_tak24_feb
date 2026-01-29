@@ -131,3 +131,6 @@ Route::screen('posts', \App\Orchid\Screens\Post\PostListScreen::class)
 
 Route::screen('posts/create', \App\Orchid\Screens\Post\PostEditScreen::class)
     ->name('platform.posts.create');
+
+Route::screen('posts/{post}/edit', \App\Orchid\Screens\Post\PostEditScreen::class)
+    ->name('platform.posts.edit');

@@ -4,10 +4,12 @@ namespace App\Orchid\Screens\Post;
 
 use App\Models\Post;
 use Illuminate\Support\HtmlString;
+use Orchid\Screen\Actions\Button;
 use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Screen;
 use Orchid\Screen\TD;
 use Orchid\Support\Facades\Layout;
+use Orchid\Support\Facades\Toast;
 
 class PostListScreen extends Screen {
     /**
@@ -59,7 +61,7 @@ class PostListScreen extends Screen {
                         // Mustand
                         if($p->published_at === null) {
                             return new HtmlString(
-                                '<span class="badge bg-secondary">'.e($p->published_at_date).'</span>'
+                                '<span class="badge bg-secondary">Mustand: '.e($p->getCreatedAtFormattedAttribute()).'</span>'
                             );
                         }
                         // Avaldub tulevikus
@@ -74,7 +76,44 @@ class PostListScreen extends Screen {
                             '<span class="badge bg-success">Avaldatud '.e($p->published_at_date).'</span>'
                         );
                     }),
-            ])
-        ];
+                
+                TD::make('created_at', 'Loodud')
+                    ->sort()
+                    ->render(fn(Post $p) => $p->created_at_formatted ?? ''),
+
+                // TD::make('Tegevused')
+                //     ->alignRight()
+                //     ->render(fn(Post $p) => Link::make('Muuda')->route('platform.posts.edit', $p)),
+                TD::make('action', 'Tegevused')
+                    ->align(TD::ALIGN_CENTER)
+                    ->width('120px')
+                    ->render(function(Post $p) {
+                        return 
+                            '<div class="d-flex justify-content-center gap-1">'
+                            .
+
+                            Link::make('')
+                                ->route('platform.posts.edit', $p->id)
+                                ->icon('bs.pencil')
+                            .
+
+                            Link::make('')
+                                ->icon('bs.trash')
+                                ->confirm('Kas oled kindel, et soovid kustutada')
+                                ->route('platform.posts')
+                            .'</div>';
+                    }),
+
+                ])
+            ];
+        }
+        public function remove(Post $post) {
+            $this->deleteFeaturedIfExists($post->featured_image_path);
+
+            $post->delete();
+
+            Toast::info('Postitus kustutatud.');
+
+        return redirect()->route('platform.posts');
     }
 }

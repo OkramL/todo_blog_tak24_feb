@@ -42,11 +42,14 @@ class TodoListLayout extends Table {
                             '0' => 'Ei'
                         ])->empty('Kõik')
                 )->render(function (Todo $todo){
+                    // TODO Jah Ei puhul Ei näita.
                     if($todo->is_done) {
                         return '<span class="px-2 py-1 rounded bg-success text-white">Jah</span>';
                     } 
+                    else {
+                        return '<span class="px-2 py-1 rounded bg-danger text-white">Ei</span>';
+                    }
                     
-                    return '<span class="px-2 py-1 rounded bg-danger text-white">Ei</span>';
                     
                 }),
 
