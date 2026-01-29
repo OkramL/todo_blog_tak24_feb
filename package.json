@@ -19,6 +19,7 @@
     },
     "dependencies": {
         "@fortawesome/fontawesome-free": "^7.1.0",
-        "boostrap": "^2.0.0"
+        "boostrap": "^2.0.0",
+        "quill": "^2.0.3"
     }
 }
