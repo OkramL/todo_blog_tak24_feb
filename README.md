@@ -7,7 +7,8 @@ composer install
 cp .env.example .env
 ```
 
-Seadista .env fail
+# Seadista .env fail
+
 APP_URL on selleks et pildid Quillis ka ok oleks kohe.
 ```
 APP_URL=http://127.0.0.1:8000
@@ -20,31 +21,31 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Rakenduse võti
+# Rakenduse võti
 ```
 php artisan key:generate
 ```
 
-Andmebaas
+# Andmebaas
 ```
 php artisan migrate
 # või
 php artisan migrate:fresh --seed # ära kasuta fresh, kui andmed on olulised
 ```
 
-Frontend
+# Frontend
 ```
 npm install
 npm run dev
 ```
 
-Storage õigused ja Cache puhastus
+# Storage õigused ja Cache puhastus
 ```
 php artisan storage:link
 php artisan optimize:clear
 ```
 
-Orchid admin kasutaja
+# Orchid admin kasutaja
 
 ```
 php artisan orchid:admin
