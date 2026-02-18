@@ -27,5 +27,16 @@
             </div>
         </div>
     @endif
-
 </div>
+
+@push('scripts')
+<script>    
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.toast').forEach(function (toastEl) {
+            new bootstrap.Toast(toastEl, {
+                delay: 10000 // 10 sek.
+            }).show();
+        });
+    });
+</script>
+@endpush

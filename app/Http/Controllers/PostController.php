@@ -11,6 +11,7 @@ class PostController extends Controller {
         $posts = Post::query()
             ->published()   // scopePublished => Post mudelis
             ->withCount('comments')
+            ->withAvg('reactions', 'value') // UUS rida
             ->latest('published_at')
             ->paginate(5);
         
@@ -22,6 +23,13 @@ class PostController extends Controller {
             ->published() // scopePublished => Post mudelis
             ->where('slug', $slug)
             // TODO myReaction
+            ->with(['myReaction'])
+            ->withCount([
+                'reactions as reaction_1_count' => fn ($q) => $q->where('value', 1),
+                'reactions as reaction_2_count' => fn ($q) => $q->where('value', 2),
+                'reactions as reaction_3_count' => fn ($q) => $q->where('value', 3),
+                'reactions as reaction_total' => fn ($q) => $q,
+            ])
             ->firstOrFail();
 
         return view('posts.show', compact('post'));

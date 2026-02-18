@@ -116,6 +116,10 @@ class PlatformProvider extends OrchidServiceProvider
                 ->route('platform.settings.attachments')
                 ->permission('platform.settings.attachments'),
 
+            Menu::make('Reaktsioonid')
+                ->icon('bs.emoji-smile')
+                ->route('platform.settings.reactions'),
+
             Menu::make(__('Users'))
                 ->icon('bs.people')
                 ->route('platform.systems.users')
@@ -164,6 +168,7 @@ class PlatformProvider extends OrchidServiceProvider
                 // TODO Kolm veel tulevikus juurde
                 ->addPermission('platform.settings.comments', 'Kommentaarid')
                 ->addPermission('platform.settings.attachments', 'Piltide puhastus')
+                ->addPermission('platform.settings', 'Meeldimised')
         ];
     }
 }

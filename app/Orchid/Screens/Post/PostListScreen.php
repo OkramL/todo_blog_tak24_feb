@@ -99,7 +99,7 @@ class PostListScreen extends Screen {
                                 ->icon('bs.pencil')
                             .
 
-                            Link::make('') // TODO kustutamine siin ei tööta!
+                            Link::make('') // TODO kustutamine siin ei
                                 ->icon('bs.trash')
                                 ->confirm('Kas oled kindel, et soovid kustutada')
                                 ->route('platform.posts')
