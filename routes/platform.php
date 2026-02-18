@@ -14,6 +14,7 @@ use App\Orchid\Screens\Examples\ExampleTextEditorsScreen;
 use App\Orchid\Screens\PlatformScreen;
 use App\Orchid\Screens\Role\RoleEditScreen;
 use App\Orchid\Screens\Role\RoleListScreen;
+use App\Orchid\Screens\Settings\AttachmentCleanupScreen;
 use App\Orchid\Screens\Settings\CommentSettingsScreen;
 use App\Orchid\Screens\Todo\TodoEditScreen;
 use App\Orchid\Screens\Todo\TodoListScreen;
@@ -138,3 +139,6 @@ Route::screen('posts/{post}/edit', \App\Orchid\Screens\Post\PostEditScreen::clas
 
 Route::screen('settings/comments', CommentSettingsScreen::class)
     ->name('platform.settings.comments');
+
+Route::screen('settings/attachements', AttachmentCleanupScreen::class)
+    ->name('platform.settings.attachments');

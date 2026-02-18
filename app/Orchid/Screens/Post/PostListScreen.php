@@ -55,6 +55,8 @@ class PostListScreen extends Screen {
             Layout::table('posts', [
                 TD::make('title', 'Pealkiri')->sort(),
 
+                TD::make('author.name', 'Author'), // Autor on alati sama meil.
+
                 TD::make('published_at', 'Olek')
                     ->sort()
                     ->render(function(Post $p) {
@@ -97,7 +99,7 @@ class PostListScreen extends Screen {
                                 ->icon('bs.pencil')
                             .
 
-                            Link::make('')
+                            Link::make('') // TODO kustutamine siin ei tööta!
                                 ->icon('bs.trash')
                                 ->confirm('Kas oled kindel, et soovid kustutada')
                                 ->route('platform.posts')

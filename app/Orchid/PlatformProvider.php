@@ -36,6 +36,11 @@ class PlatformProvider extends OrchidServiceProvider
     public function menu(): array
     {
         return [
+            Menu::make('Avaleht')
+                ->icon('bs.house')
+                ->url('/') // /home kui sisseloginud kasutaja
+                ->title('Avaleht'), 
+
             Menu::make('Get Started')
                 ->icon('bs.book')
                 ->title('Navigation')
@@ -106,6 +111,11 @@ class PlatformProvider extends OrchidServiceProvider
                 ->route('platform.settings.comments')
                 ->permission('platform.settings.comments'),
 
+            Menu::make('Piltide puhastus')
+                ->icon('bs.trash')
+                ->route('platform.settings.attachments')
+                ->permission('platform.settings.attachments'),
+
             Menu::make(__('Users'))
                 ->icon('bs.people')
                 ->route('platform.systems.users')
@@ -153,6 +163,7 @@ class PlatformProvider extends OrchidServiceProvider
             ItemPermission::group('Seaded')
                 // TODO Kolm veel tulevikus juurde
                 ->addPermission('platform.settings.comments', 'Kommentaarid')
+                ->addPermission('platform.settings.attachments', 'Piltide puhastus')
         ];
     }
 }
