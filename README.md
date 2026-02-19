@@ -59,7 +59,7 @@ Tegevused mida tehti, selle projekti raames on leitavad
 # Ülesanne
 
 1. Kommentaaride logisse parandada actor_id kas user_id (kommenteerija) või admin_id (administraator). Kui võimalus, siis mõlemad! (Loogika)
-2. Kui kommentaar on > 120 märki, siis nupp Modal täispika kommentaariga.
+2. Kui kommentaar on > 120 märki, siis nupp reale mis avab Modal täispika kommentaariga.
 3. Lisa admin "ava vaatele" vähemalt 5 statistilist infot ToDo kohta
 
 # Ekstra täiendus
