@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Orchid;
 
+use App\Models\Comment;
 use App\Models\Post;
 use App\Models\Todo;
 use Orchid\Platform\Dashboard;
@@ -104,7 +105,19 @@ class PlatformProvider extends OrchidServiceProvider
 
                     return "{$unPublished} / {$published} / {$total}";
                 }),
-            
+
+            // Kommentaaride haldus
+            Menu::make('Kommentaarid')
+                ->icon('bs.chat-left-text')
+                ->route('platform.comments')
+                ->permission('platform.comments')
+                ->badge(function() {
+                    $total = Comment::count();
+                    $hidden = Comment::where('is_hidden', true)->count();
+                    return "{$hidden}/{$total}";
+                }),
+
+            // See on SEADED osa juba
             Menu::make('Kommentaarid')
                 ->title('Seaded')
                 ->icon('bs.chat-dots')
@@ -159,7 +172,8 @@ class PlatformProvider extends OrchidServiceProvider
                 ->addPermission('platform.systems.users', __('Users')),
             
             ItemPermission::group('Ise loodud')
-                ->addPermission('platform.todos', 'ToDo haldamine'),
+                ->addPermission('platform.todos', 'ToDo haldamine')
+                ->addPermission('platform.comments', 'Kommentaaride haldamine'),
 
             ItemPermission::group('Blogi')                
                 ->addPermission('platform.posts', 'Postituste haldus'),
